@@ -579,10 +579,10 @@ const teamData: { name: L; role: L; initials: string; image?: string }[] = [
     image: publicAsset('team/emad-al-shabati.jpg'),
   },
   {
-    name: { en: 'Abdulrahman Abdullah Sharif', ar: 'عبدالرحمن عبدالله شريف' },
+    name: { en: 'Abdulrahman Al-Durrah', ar: 'عبدالرحمن الدره' },
     role: { en: 'Marketing Officer', ar: 'مسؤول التسويق' },
-    initials: 'AS',
-    image: publicAsset('team/abdulrahman-sharif.jpg'),
+    initials: 'AD',
+    image: publicAsset('team/abdulrahman-aldurrah.jpg'),
   },
   {
     name: { en: 'Laila Qasim', ar: 'ليلى قاسم' },
