@@ -583,6 +583,12 @@ const teamData: { name: L; role: L; initials: string; image?: string }[] = [
     role: { en: 'Projects Director', ar: 'مديرة المشاريع' },
     initials: 'LQ',
   },
+  {
+    name: { en: 'Abdulrahman Abdullah Sharif', ar: 'عبدالرحمن عبدالله شريف' },
+    role: { en: 'Marketing Officer', ar: 'مسؤول التسويق' },
+    initials: 'AS',
+    image: publicAsset('team/abdulrahman-sharif.jpg'),
+  },
 ];
 
 export function getTeam(lang: Lang): TeamMember[] {
