@@ -376,6 +376,65 @@ const projectsData: {
       { value: '100%', label: { en: 'Proceeds to mission', ar: 'من العوائد للرسالة' } },
     ],
   },
+  {
+    id: 'tavasul',
+    name: { en: 'Tavasul Relief & Development', ar: 'جمعية تواصل للإغاثة والتنمية' },
+    category: { en: 'Web Development', ar: 'تطوير الويب' },
+    blurb: {
+      en: 'The official platform of a licensed relief and development association in Istanbul — urgent appeals, projects, and donations supporting families in Yemen, Syria, Palestine, and Africa.',
+      ar: 'المنصة الرسمية لجمعية إغاثية وتنموية مرخّصة في إسطنبول — نداءات عاجلة ومشاريع وتبرعات لدعم الأسر في اليمن وسوريا وفلسطين وأفريقيا.',
+    },
+    tags: [
+      { en: 'Humanitarian relief', ar: 'إغاثة إنسانية' },
+      { en: 'Online donations', ar: 'تبرعات إلكترونية' },
+      { en: 'Trilingual AR·TR·EN', ar: 'ثلاثي اللغة AR·TR·EN' },
+      { en: 'Non-profit', ar: 'غير ربحي' },
+    ],
+    image: publicAsset('projects/tavasul-platform.jpg'),
+    imageWebp: publicAsset('projects/tavasul-platform.webp'),
+    tint: '#0b3a4d',
+    link: 'https://tavasul-platform.vercel.app',
+    metric: {
+      value: { en: 'AR·TR·EN', ar: 'AR·TR·EN' },
+      label: { en: 'Three languages', ar: 'ثلاث لغات' },
+    },
+    year: '2026',
+    duration: { en: '2 weeks', ar: 'أسبوعان' },
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Framer Motion', 'Vercel'],
+    results: [
+      { value: '5', label: { en: 'Regions served', ar: 'مناطق عمل' } },
+      { value: '3', label: { en: 'Languages served', ar: 'لغات مدعومة' } },
+      { value: '4', label: { en: 'Donation currencies', ar: 'عملات للتبرع' } },
+    ],
+  },
+  {
+    id: 'raydan',
+    name: { en: 'Raydan Forum', ar: 'منتدى ريدان' },
+    category: { en: 'Web Development', ar: 'تطوير الويب' },
+    blurb: {
+      en: 'The platform of an independent British-Yemeni forum in London — policy briefings, news, and events on Yemen and the MENA region, in English and Arabic.',
+      ar: 'منصة منتدى بريطاني-يمني مستقل في لندن — موجزات سياسات وأخبار وفعاليات حول الشأن اليمني والمنطقة، بالعربية والإنجليزية.',
+    },
+    tags: [
+      { en: 'Think tank', ar: 'مركز فكر' },
+      { en: 'Policy briefings', ar: 'موجزات سياسات' },
+      { en: 'Bilingual EN·AR', ar: 'ثنائي اللغة EN·AR' },
+      { en: 'London, UK', ar: 'لندن، بريطانيا' },
+    ],
+    image: publicAsset('projects/raydan-forum.jpg'),
+    imageWebp: publicAsset('projects/raydan-forum.webp'),
+    tint: '#16213d',
+    link: 'https://raydanforum.org',
+    metric: { value: { en: 'UK', ar: 'بريطانيا' }, label: { en: 'London', ar: 'لندن' } },
+    year: '2025',
+    duration: { en: 'Ongoing', ar: 'مستمر' },
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
+    results: [
+      { value: '2', label: { en: 'Full languages', ar: 'لغتان كاملتان' } },
+      { value: 'CMS', label: { en: 'Built-in admin dashboard', ar: 'لوحة تحكم مدمجة' } },
+      { value: '6', label: { en: 'Content sections', ar: 'أقسام محتوى' } },
+    ],
+  },
 ];
 
 export function getProjects(lang: Lang): Project[] {
