@@ -269,7 +269,7 @@ const projectsData: {
     image: publicAsset('projects/owis-qarni.jpg'),
     imageWebp: publicAsset('projects/owis-qarni.webp'),
     tint: '#4a1220',
-    link: 'https://owis-ten.vercel.app',
+    link: 'https://veysvakfi.org',
     metric: {
       value: { en: 'AR', ar: 'عربي' },
       label: { en: 'Arabic-first platform', ar: 'منصة عربية بالكامل' },
