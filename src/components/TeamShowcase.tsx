@@ -26,12 +26,12 @@ export function TeamShowcase({ members }: TeamShowcaseProps) {
   const { lang } = useLang();
 
   return (
-    <div className="team-grid mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+    <div className="team-grid mt-14 flex flex-wrap justify-center gap-5" role="list">
       {members.map((member, index) => (
         <Reveal
           key={member.initials}
           role="listitem"
-          className="min-w-0"
+          className="w-full min-w-0 sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_3.75rem)/4)]"
           delay={(index % 4) * 0.09}
           y={44}
           scale={0.96}
