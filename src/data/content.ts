@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Lang } from '@/i18n';
-import { publicAsset } from '@/lib/publicAsset';
+import { PROJECT_IMAGE_SPECS, TEAM_IMAGE_SPECS } from '@/lib/imagePreload';
 
 type L = { en: string; ar: string };
 
@@ -196,8 +196,12 @@ export type Project = {
   blurb: string;
   tags: string[];
   image: string;
-  /** Optional WebP rendition of `image`, served first where supported. */
+  /** Optional WebP rendition (or responsive srcset) of `image`, served first where supported. */
   imageWebp?: string;
+  /** Responsive WebP srcset matching warmed preload descriptors. */
+  imageWebpSrcSet?: string;
+  /** Responsive `sizes` attribute paired with `imageWebpSrcSet`. */
+  imageSizes?: string;
   /** Deep brand hue of the client, used to tint the project card. */
   tint: string;
   link: string;
@@ -216,6 +220,8 @@ const projectsData: {
   tags: L[];
   image: string;
   imageWebp?: string;
+  imageWebpSrcSet?: string;
+  imageSizes?: string;
   tint: string;
   link: string;
   metric: { value: L; label: L };
@@ -224,6 +230,105 @@ const projectsData: {
   stack: string[];
   results: { value: string; label: L }[];
 }[] = [
+  {
+    id: 'alsaddah',
+    name: { en: 'Al Saddah Restaurant', ar: 'مطعم السدة' },
+    category: { en: 'Web Development', ar: 'تطوير الويب' },
+    blurb: {
+      en: 'Authentic Yemeni culinary heritage in Cairo and Giza — interactive menu, table reservations, and multi-branch ordering across Mohandessin and Heliopolis.',
+      ar: 'تراث المطبخ اليمني الأصيل في القاهرة والجيزة — قائمة تفاعلية وحجز طاولات وطلب مباشر عبر فروع المهندسين ومصر الجديدة.',
+    },
+    tags: [
+      { en: 'Restaurant & hospitality', ar: 'مطاعم وضيافة' },
+      { en: 'Table reservations', ar: 'حجز طاولات' },
+      { en: 'Bilingual EN·AR', ar: 'ثنائي اللغة EN·AR' },
+      { en: 'Cairo & Giza', ar: 'القاهرة والجيزة' },
+    ],
+    image: PROJECT_IMAGE_SPECS.alsaddah.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.alsaddah.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.alsaddah.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.alsaddah.sizes,
+    tint: '#000000',
+    link: 'https://alsadda-website.vercel.app/',
+    metric: {
+      value: { en: 'EG', ar: 'مصر' },
+      label: { en: 'Cairo & Giza', ar: 'القاهرة والجيزة' },
+    },
+    year: '2025',
+    duration: { en: '6 weeks', ar: '6 أسابيع' },
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'i18n RTL', 'Vercel'],
+    results: [
+      { value: '140+', label: { en: 'Menu items online', ar: 'صنفاً في القائمة الرقمية' } },
+      { value: '3', label: { en: 'Active branches', ar: 'فروع رئيسية' } },
+      { value: '2', label: { en: 'Full languages', ar: 'لغتان كاملتان' } },
+    ],
+  },
+  {
+    id: 'laqmah',
+    name: { en: 'LQMAH Cafe & Bakery', ar: 'لقمة — مقهى ومخبز' },
+    category: { en: 'Web Development', ar: 'تطوير الويب' },
+    blurb: {
+      en: 'A bilingual site for a specialty coffee cafe and bakery in Melvindale, Michigan — menu, atmosphere, and community in two languages.',
+      ar: 'موقع ثنائي اللغة لمقهى قهوة مختصة ومخبز في ميلفينديل بولاية ميشيغان — القائمة والأجواء والمجتمع بلغتين.',
+    },
+    tags: [
+      { en: 'Café & bakery', ar: 'مقهى ومخبز' },
+      { en: 'Specialty coffee', ar: 'قهوة مختصة' },
+      { en: 'Bilingual EN·AR', ar: 'ثنائي اللغة EN·AR' },
+      { en: 'Michigan, USA', ar: 'ميشيغان، أمريكا' },
+    ],
+    image: PROJECT_IMAGE_SPECS.laqmah.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.laqmah.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.laqmah.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.laqmah.sizes,
+    tint: '#000000',
+    link: 'https://laqmah.vercel.app',
+    metric: {
+      value: { en: 'EN·AR', ar: 'EN·AR' },
+      label: { en: 'Bilingual experience', ar: 'تجربة بلغتين' },
+    },
+    year: '2025',
+    duration: { en: '6 weeks', ar: '6 أسابيع' },
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'i18n RTL', 'Vercel'],
+    results: [
+      { value: '2', label: { en: 'Full languages', ar: 'لغتان كاملتان' } },
+      { value: '45+', label: { en: 'Products showcased', ar: 'منتجاً معروضاً' } },
+      { value: '98', label: { en: 'Accessibility score', ar: 'درجة إمكانية الوصول' } },
+    ],
+  },
+  {
+    id: 'niola',
+    name: { en: 'Niola Lounge', ar: 'نيولا لاونج' },
+    category: { en: 'Web Development', ar: 'تطوير الويب' },
+    blurb: {
+      en: 'The online presence of a Nile-view lounge in Zamalek, Cairo — coffee, shisha, and an atmosphere worth the visit.',
+      ar: 'الحضور الرقمي لصالة بإطلالة على النيل في الزمالك بالقاهرة — قهوة وشيشة وأجواء تستحق الزيارة.',
+    },
+    tags: [
+      { en: 'Hospitality', ar: 'ضيافة' },
+      { en: 'Café & lounge', ar: 'مقهى ولاونج' },
+      { en: 'Menu experience', ar: 'تجربة قائمة طعام' },
+      { en: 'Cairo', ar: 'القاهرة' },
+    ],
+    image: PROJECT_IMAGE_SPECS.niola.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.niola.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.niola.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.niola.sizes,
+    tint: '#000000',
+    link: 'https://niola-lounge.vercel.app',
+    metric: {
+      value: { en: 'Nile', ar: 'النيل' },
+      label: { en: 'Zamalek, Cairo', ar: 'الزمالك، القاهرة' },
+    },
+    year: '2024',
+    duration: { en: '5 weeks', ar: '5 أسابيع' },
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    results: [
+      { value: '60+', label: { en: 'Menu items online', ar: 'صنفاً في القائمة الرقمية' } },
+      { value: '2x', label: { en: 'Reservation enquiries', ar: 'تضاعف طلبات الحجز' } },
+      { value: '0.9s', label: { en: 'Median page load', ar: 'متوسط زمن التحميل' } },
+    ],
+  },
   {
     id: 'yca',
     name: { en: 'YCA Birmingham', ar: 'الجالية اليمنية في برمنغهام' },
@@ -238,9 +343,11 @@ const projectsData: {
       { en: 'Legal services', ar: 'خدمات قانونية' },
       { en: 'Non-profit', ar: 'غير ربحي' },
     ],
-    image: publicAsset('projects/yca-birmingham.jpg'),
-    imageWebp: publicAsset('projects/yca-birmingham.webp'),
-    tint: '#4a3520',
+    image: PROJECT_IMAGE_SPECS.yca.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.yca.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.yca.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.yca.sizes,
+    tint: '#000000',
     link: 'https://yca-birmingham.org.uk',
     metric: { value: { en: 'UK', ar: 'بريطانيا' }, label: { en: 'Birmingham', ar: 'برمنغهام' } },
     year: '2024',
@@ -266,10 +373,12 @@ const projectsData: {
       { en: 'Arabic RTL', ar: 'عربي RTL' },
       { en: 'Non-profit', ar: 'غير ربحي' },
     ],
-    image: publicAsset('projects/owis-qarni.jpg'),
-    imageWebp: publicAsset('projects/owis-qarni.webp'),
-    tint: '#4a1220',
-    link: 'https://veysvakfi.org',
+    image: PROJECT_IMAGE_SPECS.owis.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.owis.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.owis.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.owis.sizes,
+    tint: '#000000',
+    link: 'https://owis-ten.vercel.app',
     metric: {
       value: { en: 'AR', ar: 'عربي' },
       label: { en: 'Arabic-first platform', ar: 'منصة عربية بالكامل' },
@@ -281,68 +390,6 @@ const projectsData: {
       { value: '3', label: { en: 'Languages served', ar: 'لغات مدعومة' } },
       { value: '4', label: { en: 'Programme tracks', ar: 'مسارات برامج' } },
       { value: '95+', label: { en: 'Lighthouse score', ar: 'درجة Lighthouse' } },
-    ],
-  },
-  {
-    id: 'niola',
-    name: { en: 'Niola Lounge', ar: 'نيولا لاونج' },
-    category: { en: 'Web Development', ar: 'تطوير الويب' },
-    blurb: {
-      en: 'The online presence of a Nile-view lounge in Zamalek, Cairo — coffee, shisha, and an atmosphere worth the visit.',
-      ar: 'الحضور الرقمي لصالة بإطلالة على النيل في الزمالك بالقاهرة — قهوة وشيشة وأجواء تستحق الزيارة.',
-    },
-    tags: [
-      { en: 'Hospitality', ar: 'ضيافة' },
-      { en: 'Café & lounge', ar: 'مقهى ولاونج' },
-      { en: 'Menu experience', ar: 'تجربة قائمة طعام' },
-      { en: 'Cairo', ar: 'القاهرة' },
-    ],
-    image: publicAsset('projects/niola-lounge.jpg'),
-    imageWebp: publicAsset('projects/niola-lounge.webp'),
-    tint: '#3d2c11',
-    link: 'https://niola-lounge.vercel.app',
-    metric: {
-      value: { en: 'Nile', ar: 'النيل' },
-      label: { en: 'Zamalek, Cairo', ar: 'الزمالك، القاهرة' },
-    },
-    year: '2024',
-    duration: { en: '5 weeks', ar: '5 أسابيع' },
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-    results: [
-      { value: '60+', label: { en: 'Menu items online', ar: 'صنفاً في القائمة الرقمية' } },
-      { value: '2x', label: { en: 'Reservation enquiries', ar: 'تضاعف طلبات الحجز' } },
-      { value: '0.9s', label: { en: 'Median page load', ar: 'متوسط زمن التحميل' } },
-    ],
-  },
-  {
-    id: 'laqmah',
-    name: { en: 'LQMAH Cafe & Bakery', ar: 'لقمة — مقهى ومخبز' },
-    category: { en: 'Web Development', ar: 'تطوير الويب' },
-    blurb: {
-      en: 'A bilingual site for a specialty coffee cafe and bakery in Melvindale, Michigan — menu, atmosphere, and community in two languages.',
-      ar: 'موقع ثنائي اللغة لمقهى قهوة مختصة ومخبز في ميلفينديل بولاية ميشيغان — القائمة والأجواء والمجتمع بلغتين.',
-    },
-    tags: [
-      { en: 'Café & bakery', ar: 'مقهى ومخبز' },
-      { en: 'Specialty coffee', ar: 'قهوة مختصة' },
-      { en: 'Bilingual EN·AR', ar: 'ثنائي اللغة EN·AR' },
-      { en: 'Michigan, USA', ar: 'ميشيغان، أمريكا' },
-    ],
-    image: publicAsset('projects/laqmah-cafe.jpg'),
-    imageWebp: publicAsset('projects/laqmah-cafe.webp'),
-    tint: '#3d1520',
-    link: 'https://laqmah.vercel.app',
-    metric: {
-      value: { en: 'EN·AR', ar: 'EN·AR' },
-      label: { en: 'Bilingual experience', ar: 'تجربة بلغتين' },
-    },
-    year: '2025',
-    duration: { en: '6 weeks', ar: '6 أسابيع' },
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'i18n RTL', 'Vercel'],
-    results: [
-      { value: '2', label: { en: 'Full languages', ar: 'لغتان كاملتان' } },
-      { value: '45+', label: { en: 'Products showcased', ar: 'منتجاً معروضاً' } },
-      { value: '98', label: { en: 'Accessibility score', ar: 'درجة إمكانية الوصول' } },
     ],
   },
   {
@@ -359,9 +406,11 @@ const projectsData: {
       { en: 'Donations', ar: 'تبرعات' },
       { en: 'Non-profit commerce', ar: 'تجارة خيرية' },
     ],
-    image: publicAsset('projects/beckah-exchange.jpg'),
-    imageWebp: publicAsset('projects/beckah-exchange.webp'),
-    tint: '#123a2a',
+    image: PROJECT_IMAGE_SPECS.beckah.fallbackSrc,
+    imageWebp: PROJECT_IMAGE_SPECS.beckah.webpSrcSet,
+    imageWebpSrcSet: PROJECT_IMAGE_SPECS.beckah.webpSrcSet,
+    imageSizes: PROJECT_IMAGE_SPECS.beckah.sizes,
+    tint: '#000000',
     link: 'https://beckahex.org',
     metric: {
       value: { en: 'Live', ar: 'مباشر' },
@@ -376,65 +425,6 @@ const projectsData: {
       { value: '100%', label: { en: 'Proceeds to mission', ar: 'من العوائد للرسالة' } },
     ],
   },
-  {
-    id: 'tavasul',
-    name: { en: 'Tavasul Relief & Development', ar: 'جمعية تواصل للإغاثة والتنمية' },
-    category: { en: 'Web Development', ar: 'تطوير الويب' },
-    blurb: {
-      en: 'The official platform of a licensed relief and development association in Istanbul — urgent appeals, projects, and donations supporting families in Yemen, Syria, Palestine, and Africa.',
-      ar: 'المنصة الرسمية لجمعية إغاثية وتنموية مرخّصة في إسطنبول — نداءات عاجلة ومشاريع وتبرعات لدعم الأسر في اليمن وسوريا وفلسطين وأفريقيا.',
-    },
-    tags: [
-      { en: 'Humanitarian relief', ar: 'إغاثة إنسانية' },
-      { en: 'Online donations', ar: 'تبرعات إلكترونية' },
-      { en: 'Trilingual AR·TR·EN', ar: 'ثلاثي اللغة AR·TR·EN' },
-      { en: 'Non-profit', ar: 'غير ربحي' },
-    ],
-    image: publicAsset('projects/tavasul-platform.jpg'),
-    imageWebp: publicAsset('projects/tavasul-platform.webp'),
-    tint: '#0b3a4d',
-    link: 'https://tavasul-platform.vercel.app',
-    metric: {
-      value: { en: 'AR·TR·EN', ar: 'AR·TR·EN' },
-      label: { en: 'Three languages', ar: 'ثلاث لغات' },
-    },
-    year: '2026',
-    duration: { en: '2 weeks', ar: 'أسبوعان' },
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Framer Motion', 'Vercel'],
-    results: [
-      { value: '5', label: { en: 'Regions served', ar: 'مناطق عمل' } },
-      { value: '3', label: { en: 'Languages served', ar: 'لغات مدعومة' } },
-      { value: '4', label: { en: 'Donation currencies', ar: 'عملات للتبرع' } },
-    ],
-  },
-  {
-    id: 'raydan',
-    name: { en: 'Raydan Forum', ar: 'منتدى ريدان' },
-    category: { en: 'Web Development', ar: 'تطوير الويب' },
-    blurb: {
-      en: 'The platform of an independent British-Yemeni forum in London — policy briefings, news, and events on Yemen and the MENA region, in English and Arabic.',
-      ar: 'منصة منتدى بريطاني-يمني مستقل في لندن — موجزات سياسات وأخبار وفعاليات حول الشأن اليمني والمنطقة، بالعربية والإنجليزية.',
-    },
-    tags: [
-      { en: 'Think tank', ar: 'مركز فكر' },
-      { en: 'Policy briefings', ar: 'موجزات سياسات' },
-      { en: 'Bilingual EN·AR', ar: 'ثنائي اللغة EN·AR' },
-      { en: 'London, UK', ar: 'لندن، بريطانيا' },
-    ],
-    image: publicAsset('projects/raydan-forum.jpg'),
-    imageWebp: publicAsset('projects/raydan-forum.webp'),
-    tint: '#16213d',
-    link: 'https://raydanforum.org',
-    metric: { value: { en: 'UK', ar: 'بريطانيا' }, label: { en: 'London', ar: 'لندن' } },
-    year: '2025',
-    duration: { en: 'Ongoing', ar: 'مستمر' },
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase'],
-    results: [
-      { value: '2', label: { en: 'Full languages', ar: 'لغتان كاملتان' } },
-      { value: 'CMS', label: { en: 'Built-in admin dashboard', ar: 'لوحة تحكم مدمجة' } },
-      { value: '6', label: { en: 'Content sections', ar: 'أقسام محتوى' } },
-    ],
-  },
 ];
 
 export function getProjects(lang: Lang): Project[] {
@@ -446,6 +436,8 @@ export function getProjects(lang: Lang): Project[] {
     tags: p.tags.map((tag) => tag[lang]),
     image: p.image,
     imageWebp: p.imageWebp,
+    imageWebpSrcSet: p.imageWebpSrcSet,
+    imageSizes: p.imageSizes,
     tint: p.tint,
     link: p.link,
     metric: { value: p.metric.value[lang], label: p.metric.label[lang] },
@@ -497,8 +489,8 @@ const strengthsData: { title: L; description: L; stat: string; statLabel: L }[] 
       en: 'Threat models and dependency scanning start in week one. We assume adversaries, not good intentions.',
       ar: 'نمذجة التهديدات وفحص الاعتماديات تبدأ من الأسبوع الأول. نفترض وجود خصوم، لا حسن النوايا.',
     },
-    stat: 'SOC2',
-    statLabel: { en: 'Aligned controls', ar: 'ضوابط متوافقة' },
+    stat: 'Week 1',
+    statLabel: { en: 'Threat modeling & scanning', ar: 'نمذجة التهديدات والفحص' },
   },
   {
     title: { en: 'Working software every fortnight', ar: 'برنامج يعمل كل أسبوعين' },
@@ -555,14 +547,10 @@ export function getComparisons(lang: Lang): Comparison[] {
 }
 
 const statsData: { value: string; label: L }[] = [
-  { value: '120+', label: { en: 'Systems shipped', ar: 'نظام تم إطلاقه' } },
-  { value: '9', label: { en: 'Disciplines', ar: 'تخصصات' } },
-  { value: '14', label: { en: 'Countries served', ar: 'دولة نخدمها' } },
-  { value: '99.98%', label: { en: 'Avg. uptime', ar: 'متوسط زمن التشغيل' } },
-  { value: '7', label: { en: 'Years in business', ar: 'سنوات من العمل' } },
-  { value: '38', label: { en: 'Active clients', ar: 'عميلاً نشطاً' } },
-  { value: '<24h', label: { en: 'First response time', ar: 'زمن أول استجابة' } },
-  { value: '92%', label: { en: 'Clients who return', ar: 'عملاء يعودون مجدداً' } },
+  { value: '83+', label: { en: 'Systems shipped', ar: 'نظام تم إطلاقه' } },
+  { value: '2K', label: { en: 'Active clients', ar: 'عميلاً نشطاً' } },
+  { value: '49K', label: { en: 'Active users', ar: 'مستخدم نشط' } },
+  { value: '19', label: { en: 'Countries served', ar: 'دولة نخدمها' } },
 ];
 
 export function getStats(lang: Lang): { value: string; label: string }[] {
@@ -616,32 +604,41 @@ export type TeamMember = {
   role: string;
   initials: string;
   image?: string;
+  imageWebpSrcSet?: string;
+  imageSizes?: string;
 };
 
-const teamData: { name: L; role: L; initials: string; image?: string }[] = [
+const teamData: {
+  name: L;
+  role: L;
+  initials: string;
+  image?: string;
+  imageWebpSrcSet?: string;
+  imageSizes?: string;
+}[] = [
   {
     name: { en: 'Jalal Al-Omari', ar: 'جلال العمري' },
     role: { en: 'Company President', ar: 'رئيس الشركة' },
     initials: 'JA',
-    image: publicAsset('team/jalal-alomari.jpg'),
+    image: TEAM_IMAGE_SPECS.JA.fallbackSrc,
+    imageWebpSrcSet: TEAM_IMAGE_SPECS.JA.webpSrcSet,
+    imageSizes: TEAM_IMAGE_SPECS.JA.sizes,
   },
   {
     name: { en: 'Mohammed Al-Dhaheri', ar: 'محمد الظاهري' },
     role: { en: 'Chief Executive Officer', ar: 'المدير التنفيذي' },
     initials: 'MA',
-    image: publicAsset('team/mohammed-al-dhaheri.jpg'),
+    image: TEAM_IMAGE_SPECS.MA.fallbackSrc,
+    imageWebpSrcSet: TEAM_IMAGE_SPECS.MA.webpSrcSet,
+    imageSizes: TEAM_IMAGE_SPECS.MA.sizes,
   },
   {
     name: { en: 'Emad Al-Shabati', ar: 'عماد الشباطي' },
     role: { en: 'Relations Officer', ar: 'مسؤول العلاقات' },
     initials: 'EA',
-    image: publicAsset('team/emad-al-shabati.jpg'),
-  },
-  {
-    name: { en: 'Abdulrahman Al-Durrah', ar: 'عبدالرحمن الدره' },
-    role: { en: 'Marketing Officer', ar: 'مسؤول التسويق' },
-    initials: 'AD',
-    image: publicAsset('team/abdulrahman-aldurrah.jpg'),
+    image: TEAM_IMAGE_SPECS.EA.fallbackSrc,
+    imageWebpSrcSet: TEAM_IMAGE_SPECS.EA.webpSrcSet,
+    imageSizes: TEAM_IMAGE_SPECS.EA.sizes,
   },
   {
     name: { en: 'Laila Qasim', ar: 'ليلى قاسم' },
@@ -656,6 +653,8 @@ export function getTeam(lang: Lang): TeamMember[] {
     role: m.role[lang],
     initials: m.initials,
     image: m.image,
+    imageWebpSrcSet: m.imageWebpSrcSet,
+    imageSizes: m.imageSizes,
   }));
 }
 

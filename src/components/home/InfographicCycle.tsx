@@ -64,10 +64,10 @@ const LABEL_LAYOUTS = [
 */
 
 const SEGS = [
-  { idx: 0, gradId: 'g0', start: '#2432a2', stop: '#354be8', accent: '#586dff', label: 'TOP' },
-  { idx: 1, gradId: 'g1', start: '#2939c7', stop: '#586dff', accent: '#91a2ff', label: 'RIGHT' },
-  { idx: 2, gradId: 'g2', start: '#0b6d87', stop: '#08a9c8', accent: '#16c2da', label: 'BOTTOM' },
-  { idx: 3, gradId: 'g3', start: '#232e83', stop: '#0787a6', accent: '#58dbe9', label: 'LEFT' },
+  { idx: 0, gradId: 'g0', start: '#000000', stop: '#000000', accent: '#000000', label: 'TOP' },
+  { idx: 1, gradId: 'g1', start: '#000000', stop: '#000000', accent: '#000000', label: 'RIGHT' },
+  { idx: 2, gradId: 'g2', start: '#000000', stop: '#000000', accent: '#000000', label: 'BOTTOM' },
+  { idx: 3, gradId: 'g3', start: '#000000', stop: '#000000', accent: '#000000', label: 'LEFT' },
 ];
 
 // Band path for TOP (rotation=0). All others derive from rotate(N*90 250 250)
@@ -163,7 +163,7 @@ export function InfographicCycle() {
 
                   {/* Keeps white labels legible across every brand gradient. */}
                   <filter id="label-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodColor="#08090b" floodOpacity="0.3" />
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodColor="#000000" floodOpacity="0.3" />
                   </filter>
 
                   {/* Clip paths for interlocking weave */}
@@ -244,7 +244,7 @@ export function InfographicCycle() {
                           fill="#ffffff"
                           fontSize="25"
                           fontWeight="800"
-                          fontFamily="'Space Grotesk', 'Inter', system-ui, sans-serif"
+                          fontFamily="var(--font-sans)"
                           textAnchor="middle"
                           dominantBaseline="middle"
                           filter="url(#label-shadow)"
@@ -268,7 +268,7 @@ export function InfographicCycle() {
                           fill="#ffffff"
                           fontSize="10.5"
                           fontWeight="700"
-                          fontFamily="'Noto Kufi Arabic', 'Inter', system-ui, sans-serif"
+                          fontFamily="var(--font-sans)"
                           textAnchor="middle"
                           dominantBaseline="middle"
                         >
@@ -316,7 +316,7 @@ export function InfographicCycle() {
                             border: `1px solid ${SEGS[active].accent}`,
                             background: `${SEGS[active].accent}18`,
                             padding: '4px 10px',
-                            fontFamily: "'Space Grotesk', 'Inter', system-ui, sans-serif",
+                            fontFamily: "var(--font-sans)",
                             fontSize: 12,
                             fontWeight: 800,
                             color: SEGS[active].start,
@@ -326,10 +326,10 @@ export function InfographicCycle() {
                         </span>
                         <p
                           style={{
-                            fontFamily: lang === 'ar' ? "'Noto Kufi Arabic', 'Inter', system-ui, sans-serif" : "'Inter', system-ui, sans-serif",
+                            fontFamily: "var(--font-sans)",
                             fontSize: 10.5,
                             fontWeight: 700,
-                            color: '#14181d',
+                            color: '#000000',
                             lineHeight: 1.55,
                             maxWidth: 132,
                             overflow: 'hidden',
@@ -342,7 +342,7 @@ export function InfographicCycle() {
                         </p>
                         <span
                           style={{
-                            fontFamily: "'Space Grotesk', 'Inter', system-ui, sans-serif",
+                            fontFamily: "var(--font-sans)",
                             fontWeight: 800,
                             fontSize: 15,
                             color: SEGS[active].start,
@@ -362,7 +362,7 @@ export function InfographicCycle() {
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-accent-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-ink-600 shadow-sm backdrop-blur-sm transition hover:border-accent-300 hover:text-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-1.5 rounded-full border border-accent-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-ink-600 shadow-xs backdrop-blur-sm transition hover:border-accent-300 hover:text-accent-700 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-accent-400/50 dark:hover:text-accent-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 focus-visible:ring-offset-2"
                 aria-pressed={isPlaying}
               >
                 {isPlaying ? (
@@ -371,6 +371,7 @@ export function InfographicCycle() {
                   <><Play className="h-3.5 w-3.5" /><span>{t.cycle.autoCycle}</span></>
                 )}
               </button>
+
               <div className="flex items-center gap-1.5">
                 {SEGS.map((s, i) => (
                   <button
@@ -381,7 +382,7 @@ export function InfographicCycle() {
                     style={{
                       width: active === i ? 28 : 10,
                       height: 10,
-                      backgroundColor: active === i ? s.start : '#cbd5e1',
+                      backgroundColor: active === i ? '#000000' : 'rgba(0,0,0,0.2)',
                     }}
                     aria-label={steps[i]?.title}
                     aria-current={active === i ? 'true' : undefined}
@@ -396,15 +397,14 @@ export function InfographicCycle() {
             {steps.map((step, idx) => {
               const isCurrent = active === idx;
               const seg = SEGS[idx];
-
               return (
                 <div
                   key={step.num}
                   onClick={() => setActive(idx)}
-                  className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition-all duration-300 ${
+                  className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition-all duration-200 ${
                     isCurrent
-                      ? 'border-accent-200/80 bg-white shadow-[0_16px_38px_rgba(41,57,199,0.12)] -translate-y-px'
-                      : 'border-ink-50 bg-white/60 hover:bg-white/90 hover:border-accent-100'
+                      ? 'border-accent-200/80 bg-white shadow-[0_16px_38px_rgba(41,57,199,0.12)] -translate-y-px dark:border-accent-500/50 dark:bg-ink-900 dark:shadow-[0_16px_38px_rgba(0,0,0,0.45)]'
+                      : 'border-ink-100 bg-white/60 hover:bg-white/90 hover:border-accent-100 dark:border-ink-800 dark:bg-ink-900/50 dark:hover:bg-ink-900 dark:hover:border-ink-700'
                   }`}
                 >
                   {/* Active color bar */}
@@ -415,34 +415,32 @@ export function InfographicCycle() {
                       style={{ background: `linear-gradient(to bottom, ${seg.start}, ${seg.stop})` }}
                     />
                   )}
-
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
                         <span
                           dir="ltr"
-                          className="font-mono text-xs font-black tracking-widest"
+                          className="font-mono text-xs font-black tracking-widest tabular-nums"
                           style={{ color: seg.start }}
                         >
                           {step.num}
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-400">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-300">
                           {step.tag}
                         </span>
                       </div>
-                      <h4 className="font-display text-sm font-bold text-ink-950 sm:text-base">
+                      <h4 className="font-display text-sm font-bold text-ink-950 dark:text-white sm:text-base">
                         {step.title}
                       </h4>
                     </div>
                     <span
                       dir="ltr"
-                      className="shrink-0 font-display text-base font-black text-ink-800"
+                      className="shrink-0 font-mono text-base font-bold tabular-nums text-ink-800 dark:text-cyan-300"
                     >
                       {step.stat}
                     </span>
                   </div>
-
-                  <p className="mt-2 text-xs leading-relaxed text-ink-500 sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-ink-500 dark:text-ink-300 sm:text-sm">
                     {step.desc}
                   </p>
                 </div>

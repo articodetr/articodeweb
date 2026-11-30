@@ -8,12 +8,28 @@
  */
 type Scroller = {
   scrollTo: (target: HTMLElement | number, options?: { offset?: number; immediate?: boolean }) => void;
+  stop?: () => void;
+  start?: () => void;
 };
 
 let scroller: Scroller | null = null;
+let scrollerPaused = false;
 
 export function registerScroller(instance: Scroller | null) {
   scroller = instance;
+  if (scroller && scrollerPaused) {
+    scroller.stop?.();
+  }
+}
+
+export function pauseScroller() {
+  scrollerPaused = true;
+  scroller?.stop?.();
+}
+
+export function resumeScroller() {
+  scrollerPaused = false;
+  scroller?.start?.();
 }
 
 export function scrollToElement(element: HTMLElement, behavior: ScrollBehavior) {

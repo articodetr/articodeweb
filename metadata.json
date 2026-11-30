@@ -1,0 +1,6 @@
+{
+  "name": "ArtiCode | Software, Technology & AI Studio",
+  "description": "A software and technology studio engineering systems, products, and intelligence for companies that build for the long run.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

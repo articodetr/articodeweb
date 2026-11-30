@@ -12,16 +12,92 @@
           document.documentElement.lang = 'ar';
           document.documentElement.dir = 'rtl';
         }
+
+        try {
+          if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
+          const hash = window.location.hash;
+          if (
+            hash &&
+            hash !== '#/contact' &&
+            /^#\/?(home|expertise|projects|about|contact)$/i.test(hash)
+          ) {
+            history.replaceState(
+              null,
+              '',
+              window.location.pathname + window.location.search
+            );
+          }
+          window.scrollTo(0, 0);
+        } catch {
+          /* ignore */
+        }
+
+        try {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-hero-theme', 'dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } catch {
+          /* ignore */
+        }
+
+        try {
+          let navType = 'navigate';
+          try {
+            const navEntries = performance.getEntriesByType('navigation');
+            if (navEntries && navEntries.length > 0 && navEntries[0].type) {
+              navType = navEntries[0].type;
+            }
+          } catch {
+            /* ignore */
+          }
+
+          if (navType !== 'back_forward') {
+            document.documentElement.setAttribute('data-preloader-active', 'true');
+          }
+        } catch {
+          document.documentElement.setAttribute('data-preloader-active', 'true');
+        }
       })();
     </script>
-    <link rel="icon" type="image/png" href="%BASE_URL%logo_1.png" />
+    <style>
+      #preloader-boot-cover {
+        display: none;
+      }
+      html[data-preloader-active='true'],
+      html[data-preloader-active='true'] body {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+      }
+      html[data-preloader-active='true'] #preloader-boot-cover {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        background-color: #000000;
+        z-index: 2147483646;
+      }
+    </style>
+    <link id="site-favicon" rel="icon" type="image/png" href="%BASE_URL%optimized/logos/logo-white.png" />
+    <link rel="preload" href="%BASE_URL%optimized/logos/logo-white.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="%BASE_URL%optimized/logos/logo-black.webp" as="image" type="image/webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#000000" />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/manrope/Manrope-VariableFont_wght-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://prod.spline.design" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
     <title>آرتي كود | استوديو البرمجيات والتقنية والذكاء الاصطناعي</title>
@@ -30,7 +106,6 @@
       content="استوديو برمجيات وتقنية يهندس الأنظمة والمنتجات والذكاء الاصطناعي للشركات التي تبني للمدى الطويل."
     />
     <link rel="canonical" href="https://articodetr.github.io/articodeweb/" />
-
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ArtiCode" />
     <meta property="og:locale" content="ar_AR" />
@@ -53,7 +128,6 @@
     <meta property="og:image:width" content="1730" />
     <meta property="og:image:height" content="909" />
     <meta property="og:image:alt" content="شعار آرتي كود" />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="آرتي كود | استوديو البرمجيات والتقنية والذكاء الاصطناعي" />
     <meta
@@ -67,6 +141,7 @@
     <meta name="twitter:image:alt" content="شعار آرتي كود" />
   </head>
   <body>
+    <div id="preloader-boot-cover" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

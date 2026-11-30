@@ -1,247 +1,158 @@
 import { ArrowUpRight, Check, Minus, Award, Shield, Zap, Code2, Clock, Lock } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { SectionHeading } from '@/components/SectionHeading';
 import { CountUp, Reveal } from '@/components/motion';
-import { EASE } from '@/lib/motionTokens';
 import { getComparisons, getStrengths } from '@/data/content';
 import { useLang } from '@/i18n';
 
 const ICONS = [Award, Shield, Zap, Code2, Clock, Lock];
-
-/* Brand-aligned color tokens — accent (blue/purple) + cyan, matching the site palette */
-const CARD_STYLES = [
-  { stat: 'text-accent-300',  border: 'border-accent-700/50',  icon: 'bg-accent-600/20 text-accent-300',  glow: 'rgba(53,75,232,0.25)' },
-  { stat: 'text-cyan-300',    border: 'border-cyan-700/50',    icon: 'bg-cyan-600/20 text-cyan-300',      glow: 'rgba(22,194,218,0.25)' },
-  { stat: 'text-accent-200',  border: 'border-accent-600/50',  icon: 'bg-accent-700/20 text-accent-200',  glow: 'rgba(41,57,199,0.30)' },
-  { stat: 'text-cyan-200',    border: 'border-cyan-600/50',    icon: 'bg-cyan-700/20 text-cyan-200',      glow: 'rgba(8,169,200,0.25)' },
-  { stat: 'text-accent-300',  border: 'border-accent-800/60',  icon: 'bg-accent-500/20 text-accent-300',  glow: 'rgba(53,75,232,0.20)' },
-  { stat: 'text-cyan-300',    border: 'border-cyan-800/60',    icon: 'bg-cyan-500/20 text-cyan-300',      glow: 'rgba(22,194,218,0.20)' },
-];
-
-/* Bento layout: 3-col grid on lg.
-   Cards 0 & 5 span 1 col; cards 1 & 4 span 2 cols — creates visual rhythm */
-const SPANS = [
-  'lg:col-span-1',
-  'lg:col-span-2',
-  'lg:col-span-1',
-  'lg:col-span-2',
-  'lg:col-span-1',
-  'lg:col-span-1',
-];
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
-};
-const cell = {
-  hidden: { opacity: 0, y: 28, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: EASE } },
-};
-const listItem = {
-  hidden: { opacity: 0, x: 14 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE } },
-};
+const pad = (n: number) => String(n).padStart(2, '0');
 
 export function Strengths() {
   const { lang, t } = useLang();
   const strengths = getStrengths(lang);
   const comparisons = getComparisons(lang);
-  const reduced = !!useReducedMotion();
 
   return (
-    <section className="relative py-24 md:py-32">
-      {/* ── Dark section backdrop — uses site's ink palette ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-ink-900"
-      >
-        {/* Brand gradient top-left orb */}
-        <div className="absolute -start-32 -top-24 h-[500px] w-[500px] rounded-full bg-accent-600/10 blur-[120px]" />
-        {/* Cyan orb bottom-right */}
-        <div className="absolute -end-24 bottom-0 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]" />
-        {/* Subtle dot-grid overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(170,178,191,1) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
-      </div>
-
+    <section className="relative border-b border-[#000000]/15 bg-[#FFFFFF] py-20 dark:border-[#FFFFFF]/15 dark:bg-[#000000] lg:py-28">
       <div className="container-x">
-        {/* Section heading — dark tone */}
-        <SectionHeading
-          eyebrow={t.home.strengthsEyebrow}
-          title={t.home.strengthsTitle}
-          description={t.home.strengthsDescription}
-          tone="dark"
-        />
+        {/* Section Heading */}
+        <div className="border-b border-[#000000]/15 pb-10 dark:border-[#FFFFFF]/15">
+          <SectionHeading
+            indexCode="04"
+            eyebrow={t.home.strengthsEyebrow}
+            title={t.home.strengthsTitle}
+            description={t.home.strengthsDescription}
+          />
+        </div>
 
-        {/* ── Bento Grid ── */}
-        <motion.div
-          className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-          variants={reduced ? undefined : container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.08 }}
-        >
-          {strengths.map((s, i) => {
-            const style = CARD_STYLES[i % CARD_STYLES.length];
-            const Icon = ICONS[i % ICONS.length];
-            const span = SPANS[i] ?? '';
+        {/* 6 Engineering Advantages — Architectural Hairline Matrix */}
+        <Reveal className="mt-12" y={18} amount={0.1}>
+          <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-[#000000]/15 bg-[#000000]/15 gap-px dark:border-[#FFFFFF]/15 dark:bg-[#FFFFFF]/15 md:grid-cols-2 lg:grid-cols-3">
+            {strengths.map((s, i) => {
+              const Icon = ICONS[i % ICONS.length];
+              return (
+                <article
+                  key={s.title}
+                  className="group flex flex-col justify-between bg-[#FFFFFF] p-6 text-start transition-colors duration-150 dark:bg-[#000000] sm:p-7"
+                >
+                  <div>
+                    {/* Card Top Metadata Row */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        dir="ltr"
+                        className="font-mono text-xs font-bold tabular-nums text-[#000000] dark:text-[#FFFFFF]"
+                      >
+                        ADV // {pad(i + 1)}
+                      </span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#000000]/20 bg-[#FFFFFF] text-[#000000] transition-colors group-hover:border-[#000000] dark:border-[#FFFFFF]/20 dark:bg-[#000000] dark:text-[#FFFFFF] dark:group-hover:border-[#FFFFFF]">
+                        <Icon className="h-4.5 w-4.5" strokeWidth={1.85} />
+                      </span>
+                    </div>
 
-            return (
-              <motion.div
-                key={s.title}
-                variants={reduced ? undefined : cell}
-                className={`group relative overflow-hidden rounded-2xl border bg-ink-800/60 backdrop-blur-sm
-                  transition-all duration-500
-                  hover:-translate-y-1 hover:shadow-2xl
-                  ${style.border} ${span}`}
-                style={{
-                  ['--glow' as string]: style.glow,
-                }}
-              >
-                {/* Glassmorphism inner shine */}
-                <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.04] via-transparent to-transparent" />
-
-                {/* Hover glow */}
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background: `radial-gradient(280px circle at 50% 0%, ${style.glow}, transparent 70%)`,
-                  }}
-                />
-
-                {/* Top brand-line accent */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-500/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-
-                <div className="relative flex h-full flex-col items-center gap-5 p-6 text-center md:p-7">
-                  {/* Icon */}
-                  <span
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/10 ${style.icon} transition-transform duration-500 group-hover:scale-110`}
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                  </span>
-
-                  {/* Title */}
-                  <div className="flex-1">
-                    <h3 className="font-display text-xl font-extrabold leading-snug text-white md:text-2xl">
+                    {/* Title & Verbatim Description */}
+                    <h3 className="mt-5 font-display text-xl font-bold leading-[1.2] tracking-[-0.024em] text-[#000000] rtl:tracking-normal dark:text-[#FFFFFF] sm:text-[1.35rem]">
                       {s.title}
                     </h3>
-                    <p className="mt-2 text-[15px] font-medium leading-relaxed text-ink-300 md:text-base">
+                    <p className="mt-2.5 font-sans text-[15px] leading-[1.68] tracking-[-0.01em] text-[#000000] rtl:leading-[1.76] rtl:tracking-normal dark:text-[#FFFFFF]">
                       {s.description}
                     </p>
                   </div>
 
-                  {/* Stat */}
-                  <div className="mt-auto flex flex-col items-center gap-1">
-                    {/* Hairline above stat */}
-                    <motion.span
-                      aria-hidden="true"
-                      className="mb-2 block h-px w-10 rounded-full bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      initial={reduced ? false : { scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.8, delay: 0.1 + i * 0.05, ease: EASE }}
-                    />
+                  {/* Verified Stat Row */}
+                  <div className="mt-8 flex items-end justify-between gap-4 border-t border-[#000000]/15 pt-5 dark:border-[#FFFFFF]/15">
+                    <div>
+                      <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#000000] dark:text-[#FFFFFF]">
+                        {s.statLabel}
+                      </span>
+                    </div>
                     <CountUp
                       value={s.stat}
-                      className={`block font-display text-4xl font-black leading-none md:text-5xl ${style.stat}`}
+                      className="font-mono text-2xl font-bold leading-none tabular-nums text-[#000000] dark:text-[#FFFFFF] sm:text-3xl"
                     />
-                    <span className="mt-1 block text-xs font-bold uppercase tracking-widest text-ink-400">
-                      {s.statLabel}
-                    </span>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+                </article>
+              );
+            })}
+          </div>
+        </Reveal>
 
-        {/* ── Comparison ── */}
-        <div className="mt-24 border-t border-white/10 pt-20">
+        {/* Vendor vs. ArtiCode Architectural Comparison Ledger */}
+        <div className="mt-20">
           <SectionHeading
             eyebrow={t.home.strengthsCompareEyebrow}
             title={t.home.strengthsCompareTitle}
-            tone="dark"
           />
 
-          <Reveal className="mt-12" y={48} scale={0.97} amount={0.15}>
-            <div className="overflow-hidden rounded-[28px] border border-white/10 bg-ink-800/60 shadow-[0_24px_64px_rgba(0,0,0,0.4)] backdrop-blur-sm">
-              <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 md:rtl:divide-x-reverse">
+          <Reveal className="mt-10" y={20} amount={0.12}>
+            <div className="overflow-hidden rounded-xl border border-[#000000]/15 bg-[#FFFFFF] shadow-[0_16px_40px_-20px_rgba(0,0,0,0.06)] dark:border-[#FFFFFF]/15 dark:bg-[#000000] dark:shadow-[0_24px_56px_-24px_rgba(0,0,0,0.75)]">
+              <div className="grid grid-cols-1 divide-y divide-[#000000]/15 dark:divide-[#FFFFFF]/15 md:grid-cols-2 md:divide-x md:divide-y-0 md:rtl:divide-x-reverse">
+                {/* Column 1: Typical Vendor */}
+                <div className="bg-[#FFFFFF] p-6 text-start dark:bg-[#000000] sm:p-8">
+                  <div className="inline-flex items-center gap-2 rounded-md border border-[#000000]/20 bg-[#FFFFFF] px-3 py-1 font-mono text-xs font-semibold text-[#000000] dark:border-[#FFFFFF]/20 dark:bg-[#000000] dark:text-[#FFFFFF]">
+                    <Minus className="h-3.5 w-3.5 text-[#000000] dark:text-[#FFFFFF]" />
+                    <span>{t.home.strengthsTypical}</span>
+                  </div>
 
-                {/* Typical vendor */}
-                <div className="p-7 md:p-9">
-                  <span className="pill bg-ink-700/80 text-ink-300 ring-1 ring-white/10">
-                    {t.home.strengthsTypical}
-                  </span>
-                  <motion.ul
-                    className="mt-6 space-y-4"
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ staggerChildren: 0.07 }}
-                  >
-                    {comparisons.map((c) => (
-                      <motion.li key={c.typical} variants={listItem} className="flex items-start gap-3">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink-600 bg-ink-700 text-ink-400">
+                  <ul className="mt-6 divide-y divide-[#000000]/15 dark:divide-[#FFFFFF]/15">
+                    {comparisons.map((c, idx) => (
+                      <li key={c.typical} className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
+                        <span
+                          dir="ltr"
+                          className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[#000000] dark:text-[#FFFFFF]"
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#000000]/20 bg-[#FFFFFF] text-[#000000] dark:border-[#FFFFFF]/20 dark:bg-[#000000] dark:text-[#FFFFFF]">
                           <Minus className="h-3 w-3" />
                         </span>
-                        <span className="text-sm leading-relaxed text-ink-400">{c.typical}</span>
-                      </motion.li>
+                        <span className="text-sm leading-relaxed text-[#000000] dark:text-[#FFFFFF]">
+                          {c.typical}
+                        </span>
+                      </li>
                     ))}
-                  </motion.ul>
+                  </ul>
                 </div>
 
-                {/* ArtiCode */}
-                <div className="relative overflow-hidden p-7 md:p-9">
-                  {/* Brand gradient bg */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent-700/15 via-accent-600/8 to-cyan-600/10" />
-                  <div className="pointer-events-none absolute -end-12 -top-12 h-40 w-40 rounded-full bg-accent-500/15 blur-3xl" />
+                {/* Column 2: With ArtiCode */}
+                <div className="relative p-6 text-start sm:p-8">
+                  <div className="inline-flex items-center gap-2 rounded-md border border-[#000000]/25 bg-[#FFFFFF] px-3 py-1 font-mono text-xs font-bold text-[#000000] dark:border-[#FFFFFF]/25 dark:bg-[#FFFFFF]/10 dark:text-[#FFFFFF]">
+                    <Check className="h-3.5 w-3.5 text-[#000000] dark:text-[#FFFFFF]" />
+                    <span>{t.home.strengthsUs}</span>
+                  </div>
 
-                  <span className="pill relative bg-accent-600/20 text-accent-200 ring-1 ring-accent-500/40">
-                    {t.home.strengthsUs}
-                  </span>
-                  <motion.ul
-                    className="relative mt-6 space-y-4"
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ staggerChildren: 0.07, delayChildren: 0.12 }}
-                  >
-                    {comparisons.map((c) => (
-                      <motion.li key={c.ours} variants={listItem} className="flex items-start gap-3">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500 text-white shadow-[0_6px_18px_-6px_rgba(53,75,232,0.8)]">
-                          <Check className="h-3 w-3" />
+                  <ul className="mt-6 divide-y divide-[#000000]/15 dark:divide-[#FFFFFF]/15">
+                    {comparisons.map((c, idx) => (
+                      <li key={c.ours} className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
+                        <span
+                          dir="ltr"
+                          className="mt-0.5 font-mono text-xs font-bold tabular-nums text-[#000000] dark:text-[#FFFFFF]"
+                        >
+                          0{idx + 1}
                         </span>
-                        <span className="text-sm font-semibold leading-relaxed text-white/90">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#000000] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#000000]">
+                          <Check className="h-3 w-3" strokeWidth={2.4} />
+                        </span>
+                        <span className="text-sm font-semibold leading-relaxed text-[#000000] dark:text-[#FFFFFF]">
                           {c.ours}
                         </span>
-                      </motion.li>
+                      </li>
                     ))}
-                  </motion.ul>
+                  </ul>
                 </div>
               </div>
 
-              {/* CTA row */}
-              <div className="flex flex-col items-start gap-6 border-t border-white/10 p-7 md:flex-row md:items-center md:justify-between md:p-9">
+              {/* Bottom Engineering Consultation Bar */}
+              <div className="flex flex-col items-start justify-between gap-6 border-t border-[#000000]/15 bg-[#FFFFFF] p-6 text-start dark:border-[#FFFFFF]/15 dark:bg-[#000000] sm:px-8 md:flex-row md:items-center">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-white md:text-xl">
+                  <h3 className="font-display text-lg font-bold text-[#000000] dark:text-[#FFFFFF] sm:text-xl">
                     {t.home.strengthsCtaTitle}
                   </h3>
-                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-400 md:text-[15px]">
+                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#000000] dark:text-[#FFFFFF]">
                     {t.home.strengthsCtaDescription}
                   </p>
                 </div>
                 <a href="#contact" className="btn-primary group shrink-0">
-                  {t.home.strengthsCtaAction}
+                  <span>{t.home.strengthsCtaAction}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
                 </a>
               </div>

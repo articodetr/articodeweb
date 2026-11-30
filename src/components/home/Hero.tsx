@@ -1,25 +1,39 @@
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { CountUp } from '@/components/motion';
+import { ArrowUpRight } from 'lucide-react';
+import { CubertoText } from '@/components/motion';
+import ConstellationGrid from '@/components/ui/constellation-grid';
+import { ShinyButton } from '@/components/ui/shiny-button';
+import { FlowButton } from '@/components/ui/flow-button';
+import SmoothScrollSection from '@/components/ui/smooth-scroll';
+import StatsBand from '@/components/ui/stats-band';
+import { getArtiCodeStats } from '@/components/ui/stats-band-utils/stats-band-data';
 import { HeroVisual } from './HeroVisual';
-import { EASE } from '@/lib/motionTokens';
-import { getStats } from '@/data/content';
 import type { Route } from '@/hooks/useRouter';
 import { useLang } from '@/i18n';
+import { useSectionTheme } from '@/theme';
 import './Hero.css';
 
-export function Hero({ navigate }: { navigate: (r: Route) => void }) {
-  const { lang, t } = useLang();
-  const stats = getStats(lang).slice(0, 4);
+export function Hero({
+  navigate,
+  expertSection,
+}: {
+  navigate: (r: Route) => void;
+  expertSection?: React.ReactNode;
+}) {
+  const { t } = useLang();
+  const heroTheme = useSectionTheme('home');
   const reduced = !!useReducedMotion();
 
-  const rise = (delay: number, y = 22) =>
+  const HERO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+  const rise = (delay: number, y = 14, duration = 0.76) =>
     reduced
       ? {}
       : {
           initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: EASE },
+          transition: { duration, delay, ease: HERO_EASE },
         };
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, route: Route) => {
@@ -29,67 +43,154 @@ export function Hero({ navigate }: { navigate: (r: Route) => void }) {
   };
 
   return (
-    <section id="home" className="hero-section scroll-mt-20 md:scroll-mt-24">
-      <div className="hero-section__grid" aria-hidden="true" />
-      <div className="container-x relative z-10">
-        <div className="hero-layout">
-          <div className="hero-copy text-start">
-            <motion.div {...rise(0.05, 14)} className="hero-availability">
-              <span className="hero-availability__dot" aria-hidden="true" />
-              {t.hero.badge}
-            </motion.div>
-            <motion.h1
-              {...rise(0.12)}
-              aria-label={`${t.hero.line1} ${t.hero.line2} ${t.hero.line3}`}
-              className="hero-title font-display font-semibold text-ink-950"
-            >
-              <span aria-hidden="true" className="block">{t.hero.line1}</span>
-              <span aria-hidden="true" className="hero-title__accent block">{t.hero.line2}</span>
-              <span aria-hidden="true" className="block">{t.hero.line3}</span>
-            </motion.h1>
-            <motion.p {...rise(0.2)} className="hero-description">
-              {t.hero.description}
-            </motion.p>
-            <motion.div
-              {...rise(0.28)}
-              className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-            >
-              <a href="#contact" onClick={(event) => go(event, 'contact')} className="btn-primary group">
-                {t.nav.startProject}
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-              <a href="#projects" onClick={(event) => go(event, 'projects')} className="btn-ghost group">
-                {t.hero.exploreExpertise}
-                <ArrowUpRight
-                  className="h-4 w-4 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            </motion.div>
-            <motion.div {...rise(0.34)} className="hero-trust">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-accent-600" aria-hidden="true" />
-              <div>
-                <p>{t.hero.trustBadge}</p>
-                <p className="mt-1 text-ink-400">{t.hero.verifiedDelivery}</p>
+    <SmoothScrollSection
+      expertSection={expertSection}
+      heroSection={
+        <>
+          {/* Layer 1: Solid base layer (#FFFFFF in Light Theme, #000000 in Dark Theme) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-[#FFFFFF] dark:bg-[#000000]"
+          />
+
+          {/* Layer 2: Constellation Grid Interactive Animation Layer */}
+          <ConstellationGrid
+            forceDark={heroTheme === 'dark'}
+            className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-hidden select-none bg-transparent"
+          />
+
+          {/* Layer 3: Website Content */}
+          <div className="container-x relative z-10 flex w-full flex-col justify-center">
+            {/* Main Centered Hero Composition */}
+            <div className="my-auto grid grid-cols-1 items-center lg:grid-cols-12">
+              {/* Centered Brand Message & Futuristic Interactive CTAs */}
+              <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center lg:col-span-12">
+                {/* 1. Centered Eyebrow Label */}
+                <motion.div
+                  {...rise(0.04, 10, 0.68)}
+                  className="inline-flex items-center justify-center"
+                >
+                  <span className="inline-flex items-center gap-2.5 rounded-full border border-[#000000] bg-[#FFFFFF] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#000000] backdrop-blur-md dark:border-[#FFFFFF] dark:bg-[#000000] dark:text-[#FFFFFF] sm:text-xs">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#000000] dark:bg-[#FFFFFF]" />
+                    <CubertoText
+                      as="span"
+                      immediate
+                      animate
+                      delay={0.04}
+                      duration={1.45}
+                      staggerAmount={0.32}
+                    >
+                      {t.hero.eyebrow}
+                    </CubertoText>
+                  </span>
+                </motion.div>
+
+                {/* 2. Primary Two-Line Display Headline (Unified ExtraBold Manrope / IBM Plex Sans Arabic) */}
+                <CubertoText
+                  as="h1"
+                  immediate
+                  animate
+                  delay={0.08}
+                  duration={1.65}
+                  staggerAmount={0.52}
+                  ariaLabel={`${t.hero.line1} ${t.hero.line2}`}
+                  className="hero-headline heading-hero mt-6 text-center text-[3.25rem] font-extrabold text-[#000000] dark:text-[#FFFFFF] sm:text-[4.65rem] lg:text-[5.5rem] xl:text-[6.15rem]"
+                >
+                  <span className="hero-headline-line1 block font-extrabold tracking-[-0.042em] rtl:tracking-normal sm:whitespace-nowrap">
+                    {t.hero.line1}
+                  </span>
+                  <span className="hero-headline-gradient mt-1.5 block pb-2 font-extrabold tracking-[-0.042em] rtl:tracking-normal sm:whitespace-nowrap">
+                    {t.hero.line2}
+                  </span>
+                </CubertoText>
+
+                {/* 3. Supporting Description (Manrope / IBM Plex Sans Arabic) */}
+                <CubertoText
+                  as="p"
+                  immediate
+                  animate
+                  delay={0.28}
+                  duration={1.55}
+                  staggerAmount={0.48}
+                  className="hero-description mx-auto mt-6 max-w-2xl text-center text-[17.5px] font-normal leading-[1.68] tracking-[-0.011em] text-[#000000] dark:text-[#FFFFFF] rtl:leading-[1.8] rtl:tracking-normal sm:text-[18.5px] lg:text-[19.5px]"
+                >
+                  {t.hero.description}
+                </CubertoText>
+
+                {/* 4. Two Custom-Designed Interactive CTA Buttons */}
+                <motion.div
+                  {...rise(0.46, 12, 0.74)}
+                  className="mt-10 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center"
+                >
+                  <ShinyButton
+                    href="#contact"
+                    size="lg"
+                    onClick={(event) => go(event as React.MouseEvent<HTMLAnchorElement>, 'contact')}
+                    className="group"
+                  >
+                    <span>{t.nav.startProject}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[#FFFFFF] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </ShinyButton>
+
+                  <FlowButton
+                    href="#projects"
+                    onClick={(event) => go(event, 'projects')}
+                  >
+                    {t.hero.exploreExpertise}
+                  </FlowButton>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
-          <motion.div {...rise(0.18, 24)} className="hero-artwork">
-            <HeroVisual />
-          </motion.div>
-        </div>
-        <motion.div {...rise(0.36, 18)} className="hero-stats">
-          {stats.map((stat) => (
-            <div key={stat.label} className="hero-stat">
-              <CountUp value={stat.value} className="block font-display text-2xl font-bold text-ink-950 sm:text-3xl" />
-              <div className="mt-1.5 text-xs font-medium leading-6 text-ink-500">{stat.label}</div>
+
+              {/* Hidden Visual Slot (Preserving DOM structure) */}
+              <motion.div
+                {...rise(0.12, 22)}
+                className="hidden"
+              >
+                <HeroVisual />
+              </motion.div>
             </div>
-          ))}
-        </motion.div>
+          </div>
+        </>
+      }
+    />
+  );
+}
+
+export function EngineeringMetrics({ navigate }: { navigate: (r: Route) => void }) {
+  const { lang } = useLang();
+  const artiCodeStats = getArtiCodeStats(lang);
+
+  return (
+    <section
+      aria-label="Engineering Metrics"
+      className="bg-[#FFFFFF] dark:bg-[#000000] text-[#000000] dark:text-[#FFFFFF] grid place-content-center min-h-[76vh] lg:min-h-[78vh] w-full rounded-tr-2xl rounded-tl-2xl overflow-hidden relative z-10 border-b border-t border-[#000000] dark:border-[#FFFFFF] py-12 lg:py-14 shadow-[0_-24px_64px_rgba(0,0,0,0.07)] dark:shadow-[0_-24px_64px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-colors duration-300"
+    >
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#0000000d_1px,transparent_1px),linear-gradient(to_bottom,#0000000d_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      <div className="relative z-10 w-full">
+        <StatsBand
+          layout="divided"
+          stats={artiCodeStats}
+          title={
+            lang === 'ar'
+              ? 'هندسة رقمية بمعايير إنتاجية موثوقة'
+              : 'Engineered for production scale and reliability'
+          }
+          description={
+            lang === 'ar'
+              ? 'مؤشرات الأداء الفعلية لمنصات وأنظمة آرتي كود عبر مختلف القطاعات والأسواق.'
+              : 'Verified studio capabilities across AI, enterprise software, and live client platforms.'
+          }
+          onStatSelect={(stat) => {
+            if (stat.routeId) navigate(stat.routeId);
+          }}
+        />
       </div>
     </section>
   );
 }
+
+
+
