@@ -1,131 +1,486 @@
-.hero-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: 8rem 2.5rem;
-  background:
-    radial-gradient(ellipse at 18% 42%, #d9edff80, transparent 48%),
-    radial-gradient(ellipse at 86% 18%, #e8eeff80, transparent 42%),
-    linear-gradient(180deg, #fbfdff, #f6faff 75%, #f8fafc);
+/* ==========================================================================
+   ArtiCode Monochrome Hero Section — Typography & Atmospheric Environment
+   ========================================================================== */
+
+.hero-futuristic-bg {
+  --spot-x: 68%;
+  --spot-y: 42%;
+  background: #000000;
 }
 
-.hero-section__grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+/* Subtle animated technical blueprint grid */
+.hero-tech-grid {
   background-image:
-    linear-gradient(#5381b909 1px, transparent 1px),
-    linear-gradient(90deg, #5381b909 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 40% 40%, #000, transparent 72%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 55% 42%, #000 25%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 55% 42%, #000 25%, transparent 90%);
+  animation: heroGridBreathe 10s ease-in-out infinite;
 }
 
-.hero-layout { display: grid; align-items: center; gap: 1rem; }
-.hero-copy { min-width: 0; }
-
-.hero-availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid #cfdef0;
-  border-radius: 100px;
-  background: #ffffffc9;
-  box-shadow: 0 2px 8px #324f7905;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #395374;
-}
-
-.hero-availability__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #16a789;
-  box-shadow: 0 0 0 4px #16a78912;
-}
-
-.hero-title {
-  font-size: clamp(2.4rem, 5.6vw, 3.5rem);
-  line-height: 1.13;
-  letter-spacing: -0.055em;
-}
-
-.hero-title__accent {
-  background: linear-gradient(110deg, #2342ce 15%, #1679da 65%, #05a8c4);
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-description {
-  max-width: 31rem;
-  margin-top: 1.4rem;
-  color: #54657b;
-  font-size: 0.95rem;
-  line-height: 1.95;
-}
-
-.hero-trust {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  margin-top: 1.6rem;
-  color: #44566e;
-  font-size: 0.65rem;
-  line-height: 1.9;
-}
-
-.hero-artwork { width: 100%; min-width: 0; max-width: 660px; margin-inline: auto; }
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1.75rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid #cfdced;
-  border-bottom: 1px solid #dfe7f2;
-}
-
-.hero-stat { position: relative; padding: 0.65rem; text-align: center; }
-
-.hero-stat:nth-child(2n)::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: 25%;
-  height: 50%;
-  width: 1px;
-  background: #d6e1ef;
-}
-
-@media (min-width: 640px) {
-  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .hero-stat:not(:first-child)::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    top: 25%;
-    height: 50%;
-    width: 1px;
-    background: #d6e1ef;
+@keyframes heroGridBreathe {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
   }
 }
 
-@media (min-width: 1024px) {
-  .hero-section { padding-block: 7rem 2.5rem; }
-  .hero-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; }
-  .hero-title { font-size: clamp(2.4rem, 3.65vw, 3.35rem); }
-  .hero-artwork { width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; }
-  .hero-stats { margin-top: 1rem; }
+/* Unified ExtraBold Display Headline Hierarchy (Manrope + IBM Plex Sans Arabic) */
+.hero-headline {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.03;
+  font-feature-settings: "ss01" on, "cv01" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-@media (max-width: 639px) {
-  .hero-section { padding-top: 7rem; }
-  .hero-title { font-size: clamp(2rem, 8.3vw, 3rem); }
-  .hero-description { font-size: 0.875rem; }
-  .hero-artwork { width: calc(100% + 1.5rem); margin-inline: -0.75rem; }
-  .hero-trust { font-size: 0.6rem; }
-  .hero-stats { margin-top: 0.75rem; }
+[dir="rtl"] .hero-headline {
+  letter-spacing: 0;
+  line-height: 1.14;
 }
+
+.hero-headline-line1 {
+  color: #000000;
+}
+
+:is(html.dark, .dark, [data-section-theme="dark"]) .hero-headline-line1 {
+  color: #FFFFFF;
+}
+
+.hero-headline-gradient {
+  color: #000000;
+  filter: none;
+}
+
+[dir="rtl"] .hero-headline-gradient {
+  color: #000000;
+}
+
+:is(html.dark, .dark, [data-section-theme="dark"]) .hero-headline-gradient {
+  color: #FFFFFF;
+  filter: none;
+}
+
+[dir="rtl"] :is(html.dark, .dark, [data-section-theme="dark"]) .hero-headline-gradient,
+:is(html.dark, .dark, [data-section-theme="dark"]) [dir="rtl"] .hero-headline-gradient {
+  color: #FFFFFF;
+}
+
+.hero-description {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Primary Monochrome CTA Button */
+.hero-cta-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  height: 52px;
+  padding: 0 2rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  background: #000000;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    0 14px 28px -10px rgba(0, 0, 0, 0.85);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.hero-cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: #FFFFFF;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero-cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    0 18px 34px -10px rgba(0, 0, 0, 0.9);
+}
+
+.hero-cta-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.hero-cta-primary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* Secondary Monochrome CTA Button — Light Mode Default + Dark Mode Override */
+.hero-cta-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  height: 52px;
+  padding: 0 1.85rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #000000;
+  background: #FFFFFF;
+  border: 1px solid #000000;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+  white-space: nowrap;
+}
+
+.hero-cta-secondary:hover {
+  transform: translateY(-2px);
+  color: #000000;
+  border-color: #000000;
+}
+
+:is(html.dark, .dark, [data-section-theme="dark"]) .hero-cta-secondary {
+  font-weight: 500;
+  color: #FFFFFF;
+  background: #000000;
+  border: 1px solid #FFFFFF;
+}
+
+:is(html.dark, .dark, [data-section-theme="dark"]) .hero-cta-secondary:hover {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.hero-cta-secondary:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Bottom Interactive "Engineering Metrics" Console — Monochrome Edition
+   ========================================================================== */
+
+.hero-metrics-dock {
+  --dock-mouse-x: 50%;
+  --dock-mouse-y: 50%;
+  position: relative;
+  border-radius: 22px;
+  background: #000000;
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle Multi-Layer Monochrome Ambient Glow Inside the Console */
+.engineering-metrics-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 36px 36px, 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cursor-Responsive Dock Spotlight */
+.engineering-metrics-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    460px circle at var(--dock-mouse-x) var(--dock-mouse-y),
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-metrics-dock:hover .engineering-metrics-spotlight {
+  opacity: 1;
+}
+
+/* Luminous Horizon Beam Along Top Edge */
+.engineering-metrics-top-beam {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 28%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.45) 72%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Geometric Precision Corner Reticles */
+.engineering-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.engineering-corner-tl {
+  top: 8px;
+  left: 8px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-top-left-radius: 4px;
+}
+
+.engineering-corner-tr {
+  top: 8px;
+  right: 8px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-top-right-radius: 4px;
+}
+
+.engineering-corner-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-bottom-left-radius: 4px;
+}
+
+.engineering-corner-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-bottom-right-radius: 4px;
+}
+
+/* Thin Illuminated Vertical Divider Between Metrics */
+.engineering-metric-divider {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  inset-inline-start: 0;
+  width: 1px;
+  transform-origin: center top;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 28%,
+    rgba(255, 255, 255, 0.55) 52%,
+    rgba(255, 255, 255, 0.32) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+  z-index: 4;
+}
+
+.engineering-metric-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: #FFFFFF;
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 18px rgba(255, 255, 255, 0.5);
+}
+
+/* Individual Interactive Metric Column */
+.engineering-metric-cell {
+  --cell-x: 50%;
+  --cell-y: 50%;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease;
+  will-change: transform;
+}
+
+.engineering-metric-cell:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.engineering-metric-cell:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -2px;
+}
+
+.engineering-metric-cell-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--cell-x) var(--cell-y),
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.engineering-metric-cell:hover .engineering-metric-cell-glow {
+  opacity: 1;
+}
+
+/* Custom Line Icon Housing + Hover Rotation, Glow & Reflection */
+.engineering-metric-icon-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #FFFFFF;
+  background: #000000;
+  border: 1px solid #FFFFFF;
+  overflow: hidden;
+  transition:
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.engineering-metric-cell[data-accent="violet"] .engineering-metric-icon-box {
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  background: #000000;
+}
+
+.engineering-metric-icon-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.engineering-metric-icon-svg {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.engineering-metric-cell:hover .engineering-metric-icon-box {
+  transform: scale(1.08) rotate(-4deg);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.engineering-metric-cell:hover .engineering-metric-icon-sheen {
+  transform: translateX(135%);
+}
+
+.engineering-metric-cell:hover .engineering-metric-icon-svg {
+  transform: rotate(8deg) scale(1.05);
+}
+
+/* Oversized Dominant Geometric Number Typography */
+.engineering-metric-number-wrap {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on, "ss01" on;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.engineering-metric-number {
+  font-size: clamp(2.55rem, 3.8vw, 3.65rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  transition: filter 0.3s ease;
+}
+
+.engineering-metric-suffix {
+  margin-inline-start: 0.06em;
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.engineering-metric-cell:hover .engineering-metric-number {
+  filter: drop-shadow(0 10px 28px rgba(255, 255, 255, 0.26));
+}
+

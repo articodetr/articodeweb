@@ -1,46 +1,48 @@
-import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { fileURLToPath, URL } from 'node:url';
+import path from 'path';
+import {defineConfig, type Plugin} from 'vite';
 
-// https://vitejs.dev/config/
-export default defineConfig({
-  base: process.env.VITE_BASE_PATH || '/',
-  plugins: [react()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+function staticAssetCacheHeaders(): Plugin {
+  const applyHeaders = (
+    req: {url?: string},
+    res: {setHeader: (name: string, value: string) => void},
+    next: () => void,
+  ) => {
+    const url = (req.url || '').split('?')[0];
+    if (url.startsWith('/optimized/') || url.startsWith('/fonts/')) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.(webp|avif|png|jpe?g|svg|woff2?)$/i.test(url)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    }
+    next();
+  };
+
+  return {
+    name: 'static-asset-cache-headers',
+    configureServer(server) {
+      server.middlewares.use(applyHeaders);
     },
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('framer-motion')) {
-              return 'vendor-motion';
-            }
-            if (id.includes('gsap')) {
-              return 'vendor-gsap';
-            }
-            if (id.includes('swiper')) {
-              return 'vendor-swiper';
-            }
-            if (id.includes('lenis')) {
-              return 'vendor-lenis';
-            }
-            if (id.includes('@supabase')) {
-              return 'vendor-supabase';
-            }
-            if (id.includes('lucide-react')) {
-              return 'vendor-icons';
-            }
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'vendor-react';
-            }
-          }
-        },
+    configurePreviewServer(server) {
+      server.middlewares.use(applyHeaders);
+    },
+  };
+}
+
+export default defineConfig(() => {
+  return {
+    plugins: [react(), tailwindcss(), staticAssetCacheHeaders()],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
       },
     },
-    chunkSizeWarningLimit: 600,
-  },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
 });

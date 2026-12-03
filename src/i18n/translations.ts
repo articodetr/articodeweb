@@ -19,15 +19,18 @@ export const en = {
     startProject: 'Start a project',
     toggleMenu: 'Toggle menu',
     switchLang: 'العربية',
+    lightMode: 'Light mode',
+    darkMode: 'Dark mode',
   },
   hero: {
+    eyebrow: 'DIGITAL ENGINEERING STUDIO',
     badge: 'Now booking new projects',
-    line1: 'We turn ideas into',
-    line2: 'digital products',
-    line3: 'built to grow.',
+    line1: 'We engineer',
+    line2: 'what’s next.',
+    line3: '',
     description:
-      'One senior team to design, build, and launch your web, mobile, and AI product — with the engineering discipline it needs to keep growing.',
-    exploreExpertise: 'View our work',
+      'We design, build, and scale intelligent digital products through software engineering, artificial intelligence, and connected technologies.',
+    exploreExpertise: 'Explore Our Work',
     trustBadge: 'Trusted by teams across the UK, GCC & Turkey',
     liveBadge: 'Live in Production',
     verifiedDelivery: '100% IP & code handover from day one',
@@ -170,7 +173,9 @@ export const en = {
     titleA: 'A studio built for',
     titleB: 'long-running systems.',
     description:
-      'ArtiCode is a focused team of senior engineers, designers, and researchers who treat production as the point — not a distant phase.',
+      'ArtiCode is a senior engineering studio covering nine disciplines end to end —',
+    shortSubtext:
+      'designing, building, and hardening software, AI, and connected systems that scale in production.',
     storyTitle: 'We started ArtiCode because shipping software kept getting harder.',
     storyP1:
       "Modern products span mobile, web, cloud, AI, and hardware — and the teams that win are the ones that can hold all of it in one head. Most agencies specialize in one slice and hand the rest off. We didn't want to be that.",
@@ -178,7 +183,7 @@ export const en = {
       'So we built a small, senior-only studio that covers nine disciplines end to end: from embedded firmware to LLM agents, from checkout flows to zero-trust gateways. One team, one contract, one throat to choke.',
     storyP3:
       'We work with companies that take production seriously — fintechs, manufacturers, commerce brands, and security-conscious teams who need a partner that can ship and stand behind it.',
-    byTheNumbers: 'By the numbers',
+    byTheNumbers: 'Our numbers',
     valuesEyebrow: 'What we stand for',
     valuesTitle: "Principles we don't bend on.",
     valuesDescription: 'The non-negotiables that shape how every ArtiCode engagement runs.',
@@ -260,15 +265,18 @@ export const ar: typeof en = {
     startProject: 'ابدأ مشروعك',
     toggleMenu: 'فتح القائمة',
     switchLang: 'English',
+    lightMode: 'الوضع النهاري',
+    darkMode: 'الوضع الليلي',
   },
   hero: {
+    eyebrow: 'استوديو الهندسة الرقمية',
     badge: 'نستقبل الآن مشاريع جديدة',
-    line1: 'نحوّل فكرتك إلى',
-    line2: 'منتج رقمي',
-    line3: 'ينمو مع أعمالك.',
+    line1: 'نحن نهندس',
+    line2: 'ما يصنع المستقبل.',
+    line3: '',
     description:
-      'فريق خبير واحد يصمّم ويبني ويطلق منتجك على الويب والجوال والذكاء الاصطناعي، بهندسة متينة تواكب نمو أعمالك.',
-    exploreExpertise: 'شاهد أعمالنا',
+      'نصمّم ونبني ونوسّع المنتجات الرقمية الذكية من خلال هندسة البرمجيات، والذكاء الاصطناعي، والتقنيات المترابطة.',
+    exploreExpertise: 'استكشف أعمالنا',
     trustBadge: 'موثوق به من شركات رائدة في بريطانيا، الخليج، وتركيا',
     liveBadge: 'يعمل في بيئة الإنتاج',
     verifiedDelivery: 'تسليم كامل الشيفرة والملكية الفكرية من اليوم الأول',
@@ -410,7 +418,9 @@ export const ar: typeof en = {
     titleA: 'استوديو بُني من أجل',
     titleB: 'أنظمة تدوم طويلاً.',
     description:
-      'آرتي كود فريق مركّز من كبار المهندسين والمصممين والباحثين يعتبرون بيئة الإنتاج هي الهدف — لا مرحلة بعيدة.',
+      'آرتي كود استوديو هندسي من كبار المختصين يغطي تسعة تخصصات متكاملة —',
+    shortSubtext:
+      'نصمّم ونبني ونحصّن الأنظمة البرمجية والذكاء الاصطناعي والمنتجات المترابطة لبيئة الإنتاج.',
     storyTitle: 'أسسنا آرتي كود لأن إطلاق البرمجيات كان يزداد صعوبة باستمرار.',
     storyP1:
       'المنتجات الحديثة تمتد عبر الجوال والويب والسحابة والذكاء الاصطناعي والعتاد — والفرق التي تنجح هي التي تستوعب كل ذلك في رؤية واحدة. معظم الوكالات تتخصص في جزء واحد وتُسلّم الباقي لغيرها. لم نرغب أن نكون كذلك.',
@@ -418,7 +428,7 @@ export const ar: typeof en = {
       'لذا بنينا استوديو صغيراً من الكبار فقط يغطي تسعة تخصصات من البداية إلى النهاية: من البرمجيات المدمجة إلى وكلاء الذكاء الاصطناعي، ومن مسارات الدفع إلى بوابات انعدام الثقة. فريق واحد، عقد واحد، وجهة مسؤولية واحدة.',
     storyP3:
       'نعمل مع شركات تأخذ بيئة الإنتاج بجدية — شركات التقنية المالية والمصنّعون وعلامات التجارة الإلكترونية والفرق المهتمة بالأمن، ممن يحتاجون شريكاً يُنجز ويقف خلف ما أنجزه.',
-    byTheNumbers: 'بالأرقام',
+    byTheNumbers: 'أرقامنا',
     valuesEyebrow: 'ما نؤمن به',
     valuesTitle: 'مبادئ لا نتنازل عنها.',
     valuesDescription: 'الثوابت التي تحكم طريقة سير كل مشروع في آرتي كود.',
