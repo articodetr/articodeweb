@@ -13,6 +13,11 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      // The public site, plus the content dashboard served at /admin/.
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        admin: fileURLToPath(new URL('./admin/index.html', import.meta.url)),
+      },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {

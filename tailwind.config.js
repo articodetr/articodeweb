@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // The admin dashboard has its own stylesheet (tailwind.admin.config.js).
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', '!./src/admin/**'],
   theme: {
     extend: {
       colors: {

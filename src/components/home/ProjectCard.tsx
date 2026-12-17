@@ -170,16 +170,18 @@ export function ProjectCard({ project, index, total, actionLabel }: ProjectCardP
               <Result value={secondary.value} label={secondary.label} className="hidden md:block" />
             )}
           </dl>
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={isActive ? 0 : -1}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent-500 px-4 text-sm font-semibold text-white shadow-lg shadow-black/25 transition-colors hover:bg-accent-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 md:px-5"
-          >
-            {actionLabel}
-            <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-          </a>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isActive ? 0 : -1}
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent-500 px-4 text-sm font-semibold text-white shadow-lg shadow-black/25 transition-colors hover:bg-accent-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 md:px-5"
+            >
+              {actionLabel}
+              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+            </a>
+          )}
         </motion.div>
       </motion.div>
     </article>

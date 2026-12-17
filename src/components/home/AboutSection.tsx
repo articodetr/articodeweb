@@ -4,13 +4,14 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { TeamShowcase } from '@/components/TeamShowcase';
 import { CountUp, Parallax, Reveal } from '@/components/motion';
 import { EASE } from '@/lib/motionTokens';
-import { getStats, getTeam } from '@/data/content';
+import { getStats } from '@/data/content';
+import { useTeam } from '@/content/siteContentContext';
 import { useLang } from '@/i18n';
 
 export function AboutSection() {
   const { lang, t } = useLang();
   const stats = getStats(lang);
-  const team = getTeam(lang);
+  const team = useTeam();
   const reduced = !!useReducedMotion();
 
   return (

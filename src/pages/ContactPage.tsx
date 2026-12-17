@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Check, Loader2, AlertCircle, Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Reveal } from '@/components/motion';
-import { getServices } from '@/data/content';
+import { useServices } from '@/content/siteContentContext';
 import {
   CONTACT_EMAIL,
   CONTACT_EMAIL_HREF,
@@ -18,8 +18,8 @@ type RequiredField = 'name' | 'email' | 'message';
 type FieldErrors = Partial<Record<RequiredField, string>>;
 
 export function ContactPage() {
-  const { lang, t } = useLang();
-  const services = getServices(lang);
+  const { t } = useLang();
+  const services = useServices();
 
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');

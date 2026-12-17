@@ -1,0 +1,36 @@
+@config "../../tailwind.admin.config.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Keeps focused fields clear of the editor's sticky save bar. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+    font-family: 'Noto Kufi Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  [dir='ltr'] {
+    font-family: 'Inter', 'Noto Kufi Arabic', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .admin-input {
+    @apply block w-full rounded-lg border border-ink-100 bg-white px-3 py-2 text-sm text-ink-900 shadow-sm transition-colors placeholder:text-ink-300 hover:border-ink-200 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20 disabled:bg-ink-50 disabled:text-ink-400;
+  }
+
+  .admin-card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-sm;
+  }
+}

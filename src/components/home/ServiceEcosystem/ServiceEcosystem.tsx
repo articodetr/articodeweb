@@ -134,7 +134,9 @@ export function ServiceEcosystem({ services, selectedId, onSelect }: {
             </filter></defs>
             {ecosystemServices.map((service) => {
               const d = layout === 'desktop' ? service.path : service.mobilePath;
-              return <g key={service.id} className={`ecosystem-wire ${active === service.id ? 'is-active' : ''}`}>
+              const shown = services.some((entry) => entry.id === service.id);
+              return <g key={service.id} className={`ecosystem-wire ${active === service.id ? 'is-active' : ''}`}
+                style={shown ? undefined : { display: 'none' }}>
                 <path d={d} pathLength="100" className="ecosystem-wire__draw ecosystem-wire__base" />
                 <path d={d} pathLength="100" className="ecosystem-wire__draw ecosystem-wire__glow" filter={`url(#${filterId}-${layout})`} />
                 <path d={d} pathLength="100" className="ecosystem-wire__draw ecosystem-wire__core" />
@@ -151,11 +153,12 @@ export function ServiceEcosystem({ services, selectedId, onSelect }: {
           </div>
         </div>
         {ecosystemServices.map((node) => {
-          const service = services.find((entry) => entry.id === node.id)!;
+          const service = services.find((entry) => entry.id === node.id);
           const style = { '--desktop-x': `${node.desktop[0] / 720 * 100}%`, '--desktop-y': `${node.desktop[1] / 650 * 100}%`,
             '--mobile-x': `${node.mobile[0] / 600 * 100}%`, '--mobile-y': `${node.mobile[1] / 1240 * 100}%` } as CSSProperties;
           return (
-            <div key={node.id} className={`ecosystem-node ${active && active !== node.id ? 'is-muted' : ''}`} style={style} data-service={node.id}>
+            <div key={node.id} className={`ecosystem-node ${active && active !== node.id ? 'is-muted' : ''}`} style={style} data-service={node.id}
+              hidden={!service} aria-hidden={!service || undefined}>
               <div className="ecosystem-node__entrance"><div className="ecosystem-node__float">
                 <button type="button" className="ecosystem-node__button" dir={lang === 'ar' ? 'rtl' : 'ltr'}
                   aria-pressed={selectedId === node.id} aria-controls="ecosystem-service-details"
@@ -165,7 +168,7 @@ export function ServiceEcosystem({ services, selectedId, onSelect }: {
                   onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocused(node.id); }}
                   onBlur={() => setFocused(null)}>
                   <span className="ecosystem-node__art">
-                    {node.image ? <Illustration name={node.image} alt={service.title} /> : (
+                    {node.image ? <Illustration name={node.image} alt={service?.title ?? ''} /> : (
                       <span className="ecosystem-web" aria-hidden="true">
                         <span className="ecosystem-web__window"><span className="ecosystem-web__chrome"><i /><i /><i /></span>
                           <Globe2 className="ecosystem-web__globe" strokeWidth={1} /><Code2 className="ecosystem-web__code" />
@@ -174,7 +177,7 @@ export function ServiceEcosystem({ services, selectedId, onSelect }: {
                       </span>
                     )}
                   </span>
-                  <span className="ecosystem-node__label">{service.title}<span aria-hidden="true">↗</span></span>
+                  <span className="ecosystem-node__label">{service?.title}<span aria-hidden="true">↗</span></span>
                 </button>
               </div></div>
             </div>

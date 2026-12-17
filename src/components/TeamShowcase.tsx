@@ -29,7 +29,7 @@ export function TeamShowcase({ members }: TeamShowcaseProps) {
     <div className="team-grid mt-14 flex flex-wrap justify-center gap-5" role="list">
       {members.map((member, index) => (
         <Reveal
-          key={member.initials}
+          key={member.id}
           role="listitem"
           className="w-full min-w-0 sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_3.75rem)/4)]"
           delay={(index % 4) * 0.09}

@@ -17,7 +17,8 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { Reveal } from '@/components/motion';
 import { ProjectCard } from '@/components/home/ProjectCard';
 import { EASE, useIsRtl } from '@/lib/motionTokens';
-import { getProjects, type Project } from '@/data/content';
+import type { Project } from '@/data/content';
+import { useProjects } from '@/content/siteContentContext';
 import { useLang } from '@/i18n';
 
 const AUTOPLAY_DELAY = 5000;
@@ -27,9 +28,17 @@ const MODULES = [Autoplay, A11y];
 const FAR_PULL = 1.3;
 
 export function FeaturedProjects() {
-  const { lang, t } = useLang();
-  const projects = getProjects(lang);
+  const { t } = useLang();
+  const projects = useProjects();
   const [active, setActive] = useState(0);
+  // The list can change once live content arrives; start over from the first
+  // project whenever its membership or order does.
+  const lineup = projects.map((project) => project.id).join('|');
+  const [shownLineup, setShownLineup] = useState(lineup);
+  if (shownLineup !== lineup) {
+    setShownLineup(lineup);
+    setActive(0);
+  }
 
   return (
     <section
@@ -56,7 +65,14 @@ export function FeaturedProjects() {
           />
         </div>
 
-        <ProjectShowcase projects={projects} active={active} onActiveChange={setActive} />
+        {projects.length > 0 && (
+          <ProjectShowcase
+            key={lineup}
+            projects={projects}
+            active={active < projects.length ? active : 0}
+            onActiveChange={setActive}
+          />
+        )}
       </div>
     </section>
   );
