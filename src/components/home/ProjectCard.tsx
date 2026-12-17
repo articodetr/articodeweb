@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type SyntheticEvent } from 'react';
+import type { CSSProperties, SyntheticEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useSwiperSlide } from 'swiper/react';
@@ -53,13 +53,13 @@ export function ProjectCard({ project, index, total, actionLabel }: ProjectCardP
     show: { transition: { staggerChildren: 0.07, delayChildren: 0.18 } },
   };
 
-  const [webpFailed, setWebpFailed] = useState(false);
-
   const onImageError = (event: SyntheticEvent<HTMLImageElement>) => {
     const img = event.currentTarget;
-    if ((project.imageWebpSrcSet || project.imageWebp) && !webpFailed) {
-      // The WebP rendition failed — drop it via React state so the browser re-selects the JPG.
-      setWebpFailed(true);
+    const picture = img.parentElement;
+    const sources = picture ? Array.from(picture.querySelectorAll('source')) : [];
+    if (sources.length > 0) {
+      // The WebP rendition failed — drop it so the browser re-selects the JPG.
+      sources.forEach((source) => source.remove());
       img.src = project.image;
       return;
     }
@@ -82,17 +82,11 @@ export function ProjectCard({ project, index, total, actionLabel }: ProjectCardP
       {/* Image + brand wash share one layer so the depth-of-field blur costs a single pass. */}
       <div className="pc-card-media" aria-hidden="true">
         <picture>
-          {(project.imageWebpSrcSet || project.imageWebp) && !webpFailed && (
-            <source
-              type="image/webp"
-              srcSet={project.imageWebpSrcSet ?? project.imageWebp}
-              sizes={project.imageSizes}
-            />
-          )}
+          {project.imageWebp && <source type="image/webp" srcSet={project.imageWebp} />}
           <img
             src={project.image}
             alt={project.name}
-            width={1280}
+            width={1200}
             height={800}
             loading="lazy"
             decoding="async"

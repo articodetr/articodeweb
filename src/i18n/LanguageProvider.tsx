@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { useState, useLayoutEffect, type ReactNode } from 'react';
 import { ui, type Lang } from './translations';
 import { LanguageContext, STORAGE_KEY, initialLang } from './LanguageContext';
 
@@ -11,10 +11,6 @@ function updateMetaTag(selector: string, attribute: string, value: string) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(initialLang);
-
-  const toggleLang = useCallback(() => {
-    setLang((prev) => (prev === 'en' ? 'ar' : 'en'));
-  }, []);
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang;
@@ -37,10 +33,5 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [lang]);
 
-  const value = useMemo(
-    () => ({ lang, setLang, toggleLang }),
-    [lang, toggleLang],
-  );
-
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;
 }

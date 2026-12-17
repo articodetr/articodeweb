@@ -1,187 +1,61 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCallback, useEffect, useState } from 'react';
 import { scrollToElement } from '@/lib/scroller';
-import {
-  refreshScrollProbeMetrics,
-  subscribeScrollProbe,
-} from '@/lib/scrollProbe';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export type Route = 'home' | 'expertise' | 'projects' | 'about' | 'contact';
-export type PageView = 'home' | 'contact' | 'not-found';
 
 // Keep this in the same order as the sections in HomePage. The scroll spy
 // walks the list top-to-bottom and lets the last section above the activation
 // line win.
-const routes: Route[] = ['home', 'expertise', 'projects', 'about', 'contact'];
-const validHashes = new Set([
-  '',
-  'home',
-  'expertise',
-  'projects',
-  'about',
-  'contact',
-  'team',
-  'reviews',
-]);
-
-function getRelativePath(): string {
-  if (typeof window === 'undefined') return '';
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-  let pathname = window.location.pathname.replace(/\/+$/, '');
-  if (base && pathname.startsWith(base)) {
-    pathname = pathname.slice(base.length);
-  }
-  return pathname.replace(/^\/+/, '');
-}
-
-function isContactPageLocation(): boolean {
-  if (typeof window === 'undefined') return false;
-  const relPath = getRelativePath();
-  const hash = window.location.hash;
-  return relPath === 'contact' || hash === '#/contact';
-}
-
-function isNotFoundLocation(): boolean {
-  if (typeof window === 'undefined') return false;
-  if (isContactPageLocation()) return false;
-
-  const relPath = getRelativePath();
-  if (relPath !== '' && relPath !== 'index.html') {
-    return true;
-  }
-
-  const rawHash = window.location.hash;
-  if (!rawHash || rawHash === '#') return false;
-  const normalizedHash = rawHash.replace(/^#\/?/, '').toLowerCase();
-  return !validHashes.has(normalizedHash);
-}
-
-function resolvePageView(): PageView {
-  if (isContactPageLocation()) return 'contact';
-  if (isNotFoundLocation()) return 'not-found';
-  return 'home';
-}
+const routes: Route[] = ['home', 'projects', 'expertise', 'about', 'contact'];
 
 export function useRouter() {
-  const [page, setPage] = useState<PageView>(() => resolvePageView());
-  const [route, setRoute] = useState<Route>(() =>
-    isContactPageLocation() ? 'contact' : parseHash(),
-  );
-  const pendingHomeScrollRef = useRef<Route | null>(null);
+  const [route, setRoute] = useState<Route>(parseHash());
 
   useEffect(() => {
-    const unsubscribeProbe = subscribeScrollProbe((snapshot) => {
-      if (isContactPageLocation()) {
-        setRoute((prev) => (prev === 'contact' ? prev : 'contact'));
-        return;
-      }
-      if (isNotFoundLocation()) {
-        return;
-      }
-      setRoute((prev) =>
-        prev === snapshot.activeRoute ? prev : snapshot.activeRoute,
-      );
-    });
+    const updateActiveSection = () => {
+      const activationLine = 120;
+      let active: Route = 'home';
 
-    const onHistoryNavigation = () => {
-      const nextPage = resolvePageView();
-      if (nextPage === 'contact') {
-        setPage('contact');
-        setRoute('contact');
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        refreshScrollProbeMetrics();
-        return;
+      routes.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= activationLine) {
+          active = id;
+        }
+      });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        active = 'contact';
       }
 
-      if (nextPage === 'not-found') {
-        setPage('not-found');
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        return;
-      }
-
-      const next = parseHash();
-      setPage('home');
-      setRoute(next);
-      pendingHomeScrollRef.current = next;
+      setRoute(active);
     };
 
-    const initialPage = resolvePageView();
-    if (initialPage === 'contact') {
-      setPage('contact');
-      setRoute('contact');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      refreshScrollProbeMetrics();
-    } else if (initialPage === 'not-found') {
-      setPage('not-found');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    } else {
-      const initial = parseHash();
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          refreshScrollProbeMetrics();
-          scrollToSection(initial, 'auto');
-        });
-      });
-    }
+    const onHistoryNavigation = () => {
+      const next = parseHash();
+      setRoute(next);
+      scrollToSection(next, prefersReducedMotion() ? 'auto' : 'smooth');
+    };
 
+    const initial = parseHash();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToSection(initial, 'auto');
+        updateActiveSection();
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
     window.addEventListener('hashchange', onHistoryNavigation);
     window.addEventListener('popstate', onHistoryNavigation);
 
     return () => {
-      unsubscribeProbe();
+      window.removeEventListener('scroll', updateActiveSection);
       window.removeEventListener('hashchange', onHistoryNavigation);
       window.removeEventListener('popstate', onHistoryNavigation);
     };
   }, []);
 
-  // When returning from /contact or 404 to the homepage, wait for
-  // HomePage sections to mount, refresh ScrollTrigger, and scroll to target.
-  useEffect(() => {
-    if (page !== 'home' || !pendingHomeScrollRef.current) return;
-    const target = pendingHomeScrollRef.current;
-    pendingHomeScrollRef.current = null;
-
-    const raf1 = requestAnimationFrame(() => {
-      const raf2 = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-        refreshScrollProbeMetrics();
-        if (target === 'home') {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        } else {
-          scrollToSection(target, prefersReducedMotion() ? 'auto' : 'smooth');
-        }
-      });
-      return () => cancelAnimationFrame(raf2);
-    });
-
-    return () => cancelAnimationFrame(raf1);
-  }, [page]);
-
-  const openContactPage = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      const currentPath = window.location.pathname.replace(/\/+$/, '');
-      if (!currentPath.endsWith('/contact') || window.location.hash) {
-        window.history.pushState(null, '', '/contact');
-      }
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-    setPage('contact');
-    setRoute('contact');
-  }, []);
-
   const navigate = useCallback((next: Route) => {
-    if (resolvePageView() !== 'home') {
-      const nextUrl = next === 'home' ? '/' : `/#${next}`;
-      window.history.pushState(null, '', nextUrl);
-      pendingHomeScrollRef.current = next;
-      setPage('home');
-      setRoute(next);
-      return;
-    }
-
     const hash = `#${next}`;
     if (window.location.hash !== hash) {
       window.history.pushState(null, '', hash);
@@ -191,7 +65,7 @@ export function useRouter() {
     scrollToSection(next, prefersReducedMotion() ? 'auto' : 'smooth');
   }, []);
 
-  return { route, page, navigate, openContactPage };
+  return { route, navigate };
 }
 
 function parseHash(): Route {
@@ -200,15 +74,8 @@ function parseHash(): Route {
 }
 
 function scrollToSection(route: Route, behavior: ScrollBehavior) {
-  const section =
-    document.getElementById(`${route}-scroll-anchor`) ??
-    document.getElementById(route);
+  const section = document.getElementById(route);
   if (!section) return;
-
-  if (route === 'home' && section.parentElement) {
-    scrollToElement(section.parentElement, behavior);
-    return;
-  }
 
   scrollToElement(section, behavior);
 }
@@ -216,5 +83,3 @@ function scrollToSection(route: Route, behavior: ScrollBehavior) {
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-
-
