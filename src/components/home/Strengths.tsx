@@ -50,10 +50,12 @@ export function Strengths() {
 
   return (
     <section className="relative py-24 md:py-32">
-      {/* ── Dark section backdrop — uses site's ink palette ── */}
+      {/* ── Dark section backdrop — uses site's ink palette ──
+          Must clip: in RTL the `-end` orb hangs off the left edge, which widens
+          the page and lets phones scroll sideways into blank space. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-ink-900"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-ink-900"
       >
         {/* Brand gradient top-left orb */}
         <div className="absolute -start-32 -top-24 h-[500px] w-[500px] rounded-full bg-accent-600/10 blur-[120px]" />
